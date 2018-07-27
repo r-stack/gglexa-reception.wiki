@@ -1,6 +1,8 @@
 [BME680用のライブラリ](https://github.com/pimoroni/bme680)を動作させるのにいろいろ大変だったので、他利用しそうなものも含めて環境を準備しておいた。  
 pyenv/virtualenvを利用するとBME680のライブラリがうまく動かないので、システムのpython2かpython3を直接使う想定。
 
+一度作れば、他SDへのコピー手順で増殖できる(要USBカードライター/7～8分)
+
 ### pip/pip3とbme680, bluepy, boto3 およびそれらの依存物のインストール
 
 ```bash
