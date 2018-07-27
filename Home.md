@@ -1,1 +1,1 @@
-Welcome to the gglexa-reception wiki!
+[Raspberry Pi の準備](https://github.com/r-stack/gglexa-reception/wiki/Raspberry-Pi-%E3%81%AE%E6%BA%96%E5%82%99)
