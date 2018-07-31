@@ -14,17 +14,17 @@ sudo pip install bme680 bluepy boto3
 sudo pip3 install bme680 bluepy boto3
 ```
 
-### node10とgoogle-home-notifier用の依存物のインストール
+### node10、pigpioとgoogle-home-notifier用の依存物のインストール
 
 ```bash
 curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
 sudo apt-get install -y nodejs
-sudo apt-get install -y git-core libnss-mdns libavahi-compat-libdnssd-dev
+sudo apt-get install -y git-core libnss-mdns libavahi-compat-libdnssd-dev pigpio
 ```
 
 > `google-home-notifier`はラズパイだとソースを修正しないと動かないので、`npm install`したあとに`node_modules`の中をイジる必要がある。
 
-### 他のSDカードへのコピー手順
+### 他のSDカードへのコピー手順(直接クローンの場合)
 
 予め`lsblk`でSDカードの名前を調べておく。  
 おそらく`sda`だが、`sdb`の場合などもあるのでその場合は読み替える。
@@ -38,3 +38,26 @@ rm -rf rpi-clone
 
 sudo rpi-clone sda -f
 ```
+
+### 他のSDカードへのコピー手順(IMGバックアップの場合)
+
+一度パーティション2を定義し直して、セクターの最後を少し余裕のある位置にする。  
+これにより、同じサイズでもちょっとだけ小さいコピー先のSDによるトラブルなどを防げる。
+
+```bash
+sudo fdisk /dev/mmcblk0
+  Command: p            # mmcblk0p2のSTARTを控える
+  Command: d            # パーティションを一旦削除する
+  Partition number: 2   # mmcblk0p2を選択する
+  Command: n            # 新しいパーティションを定義し直す
+  Partition type: p     # プライマリー
+  Partition number: 2   # 2を作り直す
+  First sector: 98304   # 控えておいたmmcblk0p2のSTART
+  Last sector: +7G      # パーティション1を含めて、コピー先のSDよりも余裕のあるサイズを定義する
+  Command: w            # セーブする
+sudo reboot
+```
+> Partition #2 contains a ext4 signature. Do you want to remove the signature? が出た場合は`NO`にする。
+
+あとは`win32diskimager`で`Read Only Allocated Partisions`にチェックしてimgを吸い出せばOK。
+Etcherなどで焼き直すことができる。
