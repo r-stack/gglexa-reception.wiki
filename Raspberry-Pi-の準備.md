@@ -44,6 +44,8 @@ sudo rpi-clone sda -f
 一度パーティション2を定義し直して、セクターの最後を少し余裕のある位置にする。  
 これにより、同じサイズでもちょっとだけ小さいコピー先のSDによるトラブルなどを防げる。
 
+*fdiskなら
+
 ```bash
 sudo fdisk /dev/mmcblk0
   Command: p            # mmcblk0p2のSTARTを控える
@@ -58,6 +60,19 @@ sudo fdisk /dev/mmcblk0
 sudo reboot
 ```
 > Partition #2 contains a ext4 signature. Do you want to remove the signature? が出た場合は`NO`にする。
+
+* partedなら
+
+```
+sudo parted 
+  > resizepart 2 95%
+  Warning: Shrinking a partition can cause data loss, are you sure you want to continue? Yes/No?
+  > yes
+  
+  > quit
+```
+
+
 
 あとは`win32diskimager`で`Read Only Allocated Partisions`にチェックしてimgを吸い出せばOK。
 Etcherなどで焼き直すことができる。
